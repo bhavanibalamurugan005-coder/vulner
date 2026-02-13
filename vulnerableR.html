@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>XSS Demo - Vulnerable Page</title>
+</head>
+<body>
+  <h2>Comment Section (Vulnerable)</h2>
+  <form method="GET">
+    <label for="comment">Enter your comment:</label><br>
+    <input type="text" id="comment" name="comment">
+    <button type="submit">Submit</button>
+  </form>
+
+  <h3>Your Comment:</h3>
+  <div>
+    <!-- Vulnerability: Directly displaying user input without sanitization -->
+    <?php
+      if (isset($_GET['comment'])) {
+        echo $_GET['comment']; 
+      }
+    ?>
+  </div>
+</body>
+</html>
